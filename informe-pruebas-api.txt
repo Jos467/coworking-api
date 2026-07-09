@@ -1,0 +1,837 @@
+﻿**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20260709173236
+Nombre de usuario: JOSE\Admin
+Usuario RunAs: JOSE\Admin
+Nombre de la configuración: 
+Máquina: JOSE (Microsoft Windows NT 10.0.26200.0)
+Aplicación host: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Id. de proceso: 18092
+PSVersion: 5.1.26100.8457
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.8457
+BuildVersion: 10.0.26100.8457
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+La transcripción ha comenzado. El archivo de salida es C:\Users\Carlos Rodriguez\Desktop\informe-pruebas-api.txt
+PS C:\WINDOWS\System32> .\pruebas-api.ps1
+.\pruebas-api.ps1 : El término '.\pruebas-api.ps1' no se reconoce como nombre de un cmdlet, función, archivo de script 
+o programa ejecutable. Compruebe si escribió correctamente el nombre o, si incluyó una ruta de acceso, compruebe que 
+dicha ruta es correcta e inténtelo de nuevo.
+En línea: 1 Carácter: 1
++ .\pruebas-api.ps1
++ ~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (.\pruebas-api.ps1:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+.\pruebas-api.ps1 : El término '.\pruebas-api.ps1' no se reconoce como nombre de un cmdlet, función, archivo de script
+o programa ejecutable. Compruebe si escribió correctamente el nombre o, si incluyó una ruta de acceso, compruebe que
+dicha ruta es correcta e inténtelo de nuevo.
+En línea: 1 Carácter: 1
++ .\pruebas-api.ps1
++ ~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (.\pruebas-api.ps1:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\WINDOWS\System32> Start-Transcript -Path "informe-pruebas-api.txt"
+La transcripción ha comenzado. El archivo de salida es informe-pruebas-api.txt
+PS C:\WINDOWS\System32> cd "C:\Users\Carlos Rodriguez\Desktop"
+PS C:\Users\Carlos Rodriguez\Desktop> .\pruebas-api.ps1
+.\pruebas-api.ps1 : No se puede cargar el archivo C:\Users\Carlos Rodriguez\Desktop\pruebas-api.ps1. El archivo 
+C:\Users\Carlos Rodriguez\Desktop\pruebas-api.ps1 no está firmado digitalmente. No se puede ejecutar este script en el 
+sistema actual. Para obtener más información acerca de la ejecución de scripts y la configuración de la directiva de 
+ejecución, consulta about_Execution_Policies en https:/go.microsoft.com/fwlink/?LinkID=135170.
+En línea: 1 Carácter: 1
++ .\pruebas-api.ps1
++ ~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : SecurityError: (:) [], PSSecurityException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+.\pruebas-api.ps1 : No se puede cargar el archivo C:\Users\Carlos Rodriguez\Desktop\pruebas-api.ps1. El archivo
+C:\Users\Carlos Rodriguez\Desktop\pruebas-api.ps1 no está firmado digitalmente. No se puede ejecutar este script en el
+sistema actual. Para obtener más información acerca de la ejecución de scripts y la configuración de la directiva de
+ejecución, consulta about_Execution_Policies en https:/go.microsoft.com/fwlink/?LinkID=135170.
+En línea: 1 Carácter: 1
++ .\pruebas-api.ps1
++ ~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : SecurityError: (:) [], PSSecurityException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+PS C:\Users\Carlos Rodriguez\Desktop> Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+PS C:\Users\Carlos Rodriguez\Desktop> .\pruebas-api.ps1
+.\pruebas-api.ps1 : No se puede cargar el archivo C:\Users\Carlos Rodriguez\Desktop\pruebas-api.ps1. El archivo 
+C:\Users\Carlos Rodriguez\Desktop\pruebas-api.ps1 no está firmado digitalmente. No se puede ejecutar este script en el 
+sistema actual. Para obtener más información acerca de la ejecución de scripts y la configuración de la directiva de 
+ejecución, consulta about_Execution_Policies en https:/go.microsoft.com/fwlink/?LinkID=135170.
+En línea: 1 Carácter: 1
++ .\pruebas-api.ps1
++ ~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : SecurityError: (:) [], PSSecurityException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+.\pruebas-api.ps1 : No se puede cargar el archivo C:\Users\Carlos Rodriguez\Desktop\pruebas-api.ps1. El archivo
+C:\Users\Carlos Rodriguez\Desktop\pruebas-api.ps1 no está firmado digitalmente. No se puede ejecutar este script en el
+sistema actual. Para obtener más información acerca de la ejecución de scripts y la configuración de la directiva de
+ejecución, consulta about_Execution_Policies en https:/go.microsoft.com/fwlink/?LinkID=135170.
+En línea: 1 Carácter: 1
++ .\pruebas-api.ps1
++ ~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : SecurityError: (:) [], PSSecurityException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+PS C:\Users\Carlos Rodriguez\Desktop> $baseUrl = "http://localhost:3000"
+PS C:\Users\Carlos Rodriguez\Desktop> function Write-Section($titulo) {
+    Write-Host ""
+    Write-Host "============================================================" -ForegroundColor Cyan
+    Write-Host $titulo -ForegroundColor Cyan
+    Write-Host "============================================================" -ForegroundColor Cyan
+}
+PS C:\Users\Carlos Rodriguez\Desktop> function Test-Endpoint($descripcion, $scriptBlock) {
+    Write-Host ""
+    Write-Host "--- $descripcion ---" -ForegroundColor Yellow
+    try {
+        $resultado = & $scriptBlock
+        Write-Host "RESULTADO:" -ForegroundColor Green
+        $resultado | Format-List | Out-String | Write-Host
+        return $resultado
+    } catch {
+        Write-Host "RESPUESTA (esperada como error):" -ForegroundColor Magenta
+        Write-Host $_.Exception.Message
+        if ($_.ErrorDetails.Message) {
+            Write-Host $_.ErrorDetails.Message
+        }
+        return $null
+    }
+}
+PS C:\Users\Carlos Rodriguez\Desktop> # ============================================================
+PS C:\Users\Carlos Rodriguez\Desktop> Write-Section "1. MODULO USERS - Registro"
+
+============================================================
+1. MODULO USERS - Registro
+============================================================
+PS C:\Users\Carlos Rodriguez\Desktop> # ============================================================
+PS C:\Users\Carlos Rodriguez\Desktop> $adminBody = @{
+    name = "Admin"
+    email = "admin@test.com"
+    password = "password123"
+    role = "ADMIN"
+} | ConvertTo-Json
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "1.1 Registrar usuario ADMIN (esperado: 201, sin campo password)" {
+    Invoke-RestMethod -Uri "$baseUrl/users" -Method Post -Body $adminBody -ContentType "application/json"
+}
+
+--- 1.1 Registrar usuario ADMIN (esperado: 201, sin campo password) ---
+PS C:\Users\Carlos Rodriguez\Desktop> ErrorTerminación(Invoke-RestMethod): "{"message":"Ya existe un usuario con ese email","error":"Conflict","statusCode":409}"
+>> ErrorTerminación(Invoke-RestMethod): "{"message":"Ya existe un usuario con ese email","error":"Conflict","statusCode":409}"
+RESPUESTA (esperada como error):
+Error en el servidor remoto: (409) Conflicto.
+{"message":"Ya existe un usuario con ese email","error":"Conflict","statusCode":409}
+PS C:\Users\Carlos Rodriguez\Desktop> $userBody = @{
+    name = "Estudiante"
+    email = "user1@test.com"
+    password = "password123"
+} | ConvertTo-Json
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "1.2 Registrar usuario normal (rol USER por defecto)" {
+    Invoke-RestMethod -Uri "$baseUrl/users" -Method Post -Body $userBody -ContentType "application/json"
+}
+
+--- 1.2 Registrar usuario normal (rol USER por defecto) ---
+PS C:\Users\Carlos Rodriguez\Desktop> ErrorTerminación(Invoke-RestMethod): "{"message":"Ya existe un usuario con ese email","error":"Conflict","statusCode":409}"
+>> ErrorTerminación(Invoke-RestMethod): "{"message":"Ya existe un usuario con ese email","error":"Conflict","statusCode":409}"
+RESPUESTA (esperada como error):
+Error en el servidor remoto: (409) Conflicto.
+{"message":"Ya existe un usuario con ese email","error":"Conflict","statusCode":409}
+PS C:\Users\Carlos Rodriguez\Desktop> $userBody2 = @{
+    name = "Otro Usuario"
+    email = "user2@test.com"
+    password = "password123"
+} | ConvertTo-Json
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "1.3 Registrar un segundo usuario normal (para probar ownership)" {
+    Invoke-RestMethod -Uri "$baseUrl/users" -Method Post -Body $userBody2 -ContentType "application/json"
+}
+
+--- 1.3 Registrar un segundo usuario normal (para probar ownership) ---
+RESULTADO:
+
+
+id        : 3
+name      : Otro Usuario
+email     : user2@test.com
+role      : USER
+status    : True
+createdAt : 2026-07-09T23:38:58.043Z
+updatedAt : 2026-07-09T23:38:58.043Z
+
+
+id        : 3
+name      : Otro Usuario
+email     : user2@test.com
+role      : USER
+status    : True
+createdAt : 2026-07-09T23:38:58.043Z
+updatedAt : 2026-07-09T23:38:58.043Z
+
+
+
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "1.4 Registro con datos invalidos - email malformado y password corto (esperado: 400)" {
+    $badBody = @{ name = "Bad"; email = "no-es-un-email"; password = "123" } | ConvertTo-Json
+    Invoke-RestMethod -Uri "$baseUrl/users" -Method Post -Body $badBody -ContentType "application/json"
+}
+
+--- 1.4 Registro con datos invalidos - email malformado y password corto (esperado: 400) ---
+PS C:\Users\Carlos Rodriguez\Desktop> ErrorTerminación(Invoke-RestMethod): "{"message":["email must be an email","password must be longer than or equal to 6 characters"],"error":"Bad Request","statusCode":400}"
+>> ErrorTerminación(Invoke-RestMethod): "{"message":["email must be an email","password must be longer than or equal to 6 characters"],"error":"Bad Request","statusCode":400}"
+RESPUESTA (esperada como error):
+Error en el servidor remoto: (400) Solicitud incorrecta.
+{"message":["email must be an email","password must be longer than or equal to 6 characters"],"error":"Bad Request","statusCode":400}
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "1.5 Registro con email duplicado (esperado: 409 Conflict)" {
+    Invoke-RestMethod -Uri "$baseUrl/users" -Method Post -Body $adminBody -ContentType "application/json"
+}
+
+--- 1.5 Registro con email duplicado (esperado: 409 Conflict) ---
+PS C:\Users\Carlos Rodriguez\Desktop> ErrorTerminación(Invoke-RestMethod): "{"message":"Ya existe un usuario con ese email","error":"Conflict","statusCode":409}"
+>> ErrorTerminación(Invoke-RestMethod): "{"message":"Ya existe un usuario con ese email","error":"Conflict","statusCode":409}"
+RESPUESTA (esperada como error):
+Error en el servidor remoto: (409) Conflicto.
+{"message":"Ya existe un usuario con ese email","error":"Conflict","statusCode":409}
+PS C:\Users\Carlos Rodriguez\Desktop> # ============================================================
+PS C:\Users\Carlos Rodriguez\Desktop> Write-Section "2. MODULO AUTH - Login y proteccion de rutas"
+
+============================================================
+2. MODULO AUTH - Login y proteccion de rutas
+============================================================
+PS C:\Users\Carlos Rodriguez\Desktop> # ============================================================
+PS C:\Users\Carlos Rodriguez\Desktop> $adminLoginBody = @{ email = "admin@test.com"; password = "password123" } | ConvertTo-Json
+PS C:\Users\Carlos Rodriguez\Desktop> $adminResponse = Test-Endpoint "2.1 Login como ADMIN (esperado: 201 con accessToken)" {
+    Invoke-RestMethod -Uri "$baseUrl/auth/login" -Method Post -Body $adminLoginBody -ContentType "application/json"
+}
+
+--- 2.1 Login como ADMIN (esperado: 201 con accessToken) ---
+RESULTADO:
+
+
+accessToken : eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiYWRtaW5AdGVzdC5jb20iLCJyb2xlIjoiQURNSU4iLCJp
+              YXQiOjE3ODM2NDAzMzksImV4cCI6MTc4MzcyNjczOX0.jB9tmB-a5xPDM0KSMy-82Y996cuPmfUvStbjebCObq8
+user        : @{id=1; name=Admin; email=admin@test.com; role=ADMIN}
+PS C:\Users\Carlos Rodriguez\Desktop> $adminToken = $adminResponse.accessToken
+PS C:\Users\Carlos Rodriguez\Desktop> $userLoginBody = @{ email = "user1@test.com"; password = "password123" } | ConvertTo-Json
+PS C:\Users\Carlos Rodriguez\Desktop> $userResponse = Test-Endpoint "2.2 Login como USER (esperado: 201 con accessToken)" {
+    Invoke-RestMethod -Uri "$baseUrl/auth/login" -Method Post -Body $userLoginBody -ContentType "application/json"
+}
+
+--- 2.2 Login como USER (esperado: 201 con accessToken) ---
+RESULTADO:
+
+
+accessToken : eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjIsImVtYWlsIjoidXNlcjFAdGVzdC5jb20iLCJyb2xlIjoiVVNFUiIsImlh
+              dCI6MTc4MzY0MDM0MCwiZXhwIjoxNzgzNzI2NzQwfQ.voAeX2jVwpDIIhhAbnIFjbga580zrjz3Je5rX-oZkA0
+user        : @{id=2; name=Estudiante; email=user1@test.com; role=USER}
+PS C:\Users\Carlos Rodriguez\Desktop> $userToken = $userResponse.accessToken
+PS C:\Users\Carlos Rodriguez\Desktop> $user2LoginBody = @{ email = "user2@test.com"; password = "password123" } | ConvertTo-Json
+PS C:\Users\Carlos Rodriguez\Desktop> $user2Response = Test-Endpoint "2.3 Login como segundo USER" {
+    Invoke-RestMethod -Uri "$baseUrl/auth/login" -Method Post -Body $user2LoginBody -ContentType "application/json"
+}
+
+--- 2.3 Login como segundo USER ---
+RESULTADO:
+
+
+accessToken : eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjMsImVtYWlsIjoidXNlcjJAdGVzdC5jb20iLCJyb2xlIjoiVVNFUiIsImlh
+              dCI6MTc4MzY0MDM0MSwiZXhwIjoxNzgzNzI2NzQxfQ.j_jbHwbINoaJF0SPUFJx6UsTC4PjVsBYlWnEqrY2gw4
+user        : @{id=3; name=Otro Usuario; email=user2@test.com; role=USER}
+PS C:\Users\Carlos Rodriguez\Desktop> $user2Token = $user2Response.accessToken
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "2.4 Login con password incorrecta (esperado: 401)" {
+    $badLogin = @{ email = "admin@test.com"; password = "incorrecta" } | ConvertTo-Json
+    Invoke-RestMethod -Uri "$baseUrl/auth/login" -Method Post -Body $badLogin -ContentType "application/json"
+}
+
+--- 2.4 Login con password incorrecta (esperado: 401) ---
+PS C:\Users\Carlos Rodriguez\Desktop> ErrorTerminación(Invoke-RestMethod): "{"message":"Credenciales inválidas","error":"Unauthorized","statusCode":401}"
+>> ErrorTerminación(Invoke-RestMethod): "{"message":"Credenciales inválidas","error":"Unauthorized","statusCode":401}"
+RESPUESTA (esperada como error):
+Error en el servidor remoto: (401) No autorizado.
+{"message":"Credenciales inválidas","error":"Unauthorized","statusCode":401}
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "2.5 GET /auth/me con token valido (esperado: 200, datos del usuario)" {
+    Invoke-RestMethod -Uri "$baseUrl/auth/me" -Method Get -Headers @{ Authorization = "Bearer $adminToken" }
+}
+
+--- 2.5 GET /auth/me con token valido (esperado: 200, datos del usuario) ---
+RESULTADO:
+
+
+userId : 1
+email  : admin@test.com
+role   : ADMIN
+
+userId email          role
+------ -----          ----
+     1 admin@test.com ADMIN
+
+
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "2.6 GET /auth/me SIN token (esperado: 401 Unauthorized)" {
+    Invoke-RestMethod -Uri "$baseUrl/auth/me" -Method Get
+}
+
+--- 2.6 GET /auth/me SIN token (esperado: 401 Unauthorized) ---
+PS C:\Users\Carlos Rodriguez\Desktop> ErrorTerminación(Invoke-RestMethod): "{"message":"Unauthorized","statusCode":401}"
+>> ErrorTerminación(Invoke-RestMethod): "{"message":"Unauthorized","statusCode":401}"
+RESPUESTA (esperada como error):
+Error en el servidor remoto: (401) No autorizado.
+{"message":"Unauthorized","statusCode":401}
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "2.7 GET /auth/me con token invalido/manipulado (esperado: 401)" {
+    Invoke-RestMethod -Uri "$baseUrl/auth/me" -Method Get -Headers @{ Authorization = "Bearer token.invalido.123" }
+}
+
+--- 2.7 GET /auth/me con token invalido/manipulado (esperado: 401) ---
+PS C:\Users\Carlos Rodriguez\Desktop> ErrorTerminación(Invoke-RestMethod): "{"message":"Unauthorized","statusCode":401}"
+>> ErrorTerminación(Invoke-RestMethod): "{"message":"Unauthorized","statusCode":401}"
+RESPUESTA (esperada como error):
+Error en el servidor remoto: (401) No autorizado.
+{"message":"Unauthorized","statusCode":401}
+PS C:\Users\Carlos Rodriguez\Desktop> # ============================================================
+PS C:\Users\Carlos Rodriguez\Desktop> Write-Section "3. MODULO SPACES - CRUD y permisos por rol"
+
+============================================================
+3. MODULO SPACES - CRUD y permisos por rol
+============================================================
+PS C:\Users\Carlos Rodriguez\Desktop> # ============================================================
+PS C:\Users\Carlos Rodriguez\Desktop> $spaceBody = @{ name = "Sala Ada Lovelace"; location = "Piso 2"; capacity = 6; type = "SALA" } | ConvertTo-Json
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "3.1 Crear espacio como ADMIN (esperado: 201)" {
+    Invoke-RestMethod -Uri "$baseUrl/spaces" -Method Post -Body $spaceBody -ContentType "application/json" -Headers @{ Authorization = "Bearer $adminToken" }
+}
+
+--- 3.1 Crear espacio como ADMIN (esperado: 201) ---
+RESULTADO:
+
+
+id          : 2
+name        : Sala Ada Lovelace
+description : 
+location    : Piso 2
+capacity    : 6
+type        : SALA
+imageUrl    : 
+status      : True
+createdAt   : 2026-07-09T23:39:02.736Z
+updatedAt   : 2026-07-09T23:39:02.736Z
+
+
+id          : 2
+name        : Sala Ada Lovelace
+description :
+location    : Piso 2
+capacity    : 6
+type        : SALA
+imageUrl    :
+status      : True
+createdAt   : 2026-07-09T23:39:02.736Z
+updatedAt   : 2026-07-09T23:39:02.736Z
+
+
+
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "3.2 Crear espacio como USER normal (esperado: 403 Forbidden)" {
+    $intento = @{ name = "Sala X"; location = "Piso 1"; capacity = 2; type = "ESCRITORIO" } | ConvertTo-Json
+    Invoke-RestMethod -Uri "$baseUrl/spaces" -Method Post -Body $intento -ContentType "application/json" -Headers @{ Authorization = "Bearer $userToken" }
+}
+
+--- 3.2 Crear espacio como USER normal (esperado: 403 Forbidden) ---
+PS C:\Users\Carlos Rodriguez\Desktop> ErrorTerminación(Invoke-RestMethod): "{"message":"No tienes permisos para esta acción","error":"Forbidden","statusCode":403}"
+>> ErrorTerminación(Invoke-RestMethod): "{"message":"No tienes permisos para esta acción","error":"Forbidden","statusCode":403}"
+RESPUESTA (esperada como error):
+Error en el servidor remoto: (403) Prohibido.
+{"message":"No tienes permisos para esta acción","error":"Forbidden","statusCode":403}
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "3.3 Listar espacios (cualquier usuario logueado puede)" {
+    Invoke-RestMethod -Uri "$baseUrl/spaces" -Method Get -Headers @{ Authorization = "Bearer $userToken" }
+}
+
+--- 3.3 Listar espacios (cualquier usuario logueado puede) ---
+RESULTADO:
+
+
+id          : 1
+name        : Sala Ada Lovelace
+description : 
+location    : Piso 2
+capacity    : 6
+type        : SALA
+imageUrl    : 
+status      : True
+createdAt   : 2026-07-05T19:04:45.280Z
+updatedAt   : 2026-07-05T19:04:45.280Z
+
+id          : 2
+name        : Sala Ada Lovelace
+description : 
+location    : Piso 2
+capacity    : 6
+type        : SALA
+imageUrl    : 
+status      : True
+createdAt   : 2026-07-09T23:39:02.736Z
+updatedAt   : 2026-07-09T23:39:02.736Z
+
+
+id          : 1
+name        : Sala Ada Lovelace
+description :
+location    : Piso 2
+capacity    : 6
+type        : SALA
+imageUrl    :
+status      : True
+createdAt   : 2026-07-05T19:04:45.280Z
+updatedAt   : 2026-07-05T19:04:45.280Z
+
+id          : 2
+name        : Sala Ada Lovelace
+description :
+location    : Piso 2
+capacity    : 6
+type        : SALA
+imageUrl    :
+status      : True
+createdAt   : 2026-07-09T23:39:02.736Z
+updatedAt   : 2026-07-09T23:39:02.736Z
+
+
+
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "3.4 Listar espacios SIN token (esperado: 401)" {
+    Invoke-RestMethod -Uri "$baseUrl/spaces" -Method Get
+}
+
+--- 3.4 Listar espacios SIN token (esperado: 401) ---
+PS C:\Users\Carlos Rodriguez\Desktop> ErrorTerminación(Invoke-RestMethod): "{"message":"Unauthorized","statusCode":401}"
+>> ErrorTerminación(Invoke-RestMethod): "{"message":"Unauthorized","statusCode":401}"
+RESPUESTA (esperada como error):
+Error en el servidor remoto: (401) No autorizado.
+{"message":"Unauthorized","statusCode":401}
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "3.5 Ver detalle de un espacio (esperado: 200)" {
+    Invoke-RestMethod -Uri "$baseUrl/spaces/1" -Method Get -Headers @{ Authorization = "Bearer $userToken" }
+}
+
+--- 3.5 Ver detalle de un espacio (esperado: 200) ---
+RESULTADO:
+
+
+id          : 1
+name        : Sala Ada Lovelace
+description : 
+location    : Piso 2
+capacity    : 6
+type        : SALA
+imageUrl    : 
+status      : True
+createdAt   : 2026-07-05T19:04:45.280Z
+updatedAt   : 2026-07-05T19:04:45.280Z
+
+
+id          : 1
+name        : Sala Ada Lovelace
+description :
+location    : Piso 2
+capacity    : 6
+type        : SALA
+imageUrl    :
+status      : True
+createdAt   : 2026-07-05T19:04:45.280Z
+updatedAt   : 2026-07-05T19:04:45.280Z
+
+
+
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "3.6 Ver espacio inexistente (esperado: 404)" {
+    Invoke-RestMethod -Uri "$baseUrl/spaces/9999" -Method Get -Headers @{ Authorization = "Bearer $userToken" }
+}
+
+--- 3.6 Ver espacio inexistente (esperado: 404) ---
+PS C:\Users\Carlos Rodriguez\Desktop> ErrorTerminación(Invoke-RestMethod): "{"message":"Espacio no encontrado","error":"Not Found","statusCode":404}"
+>> ErrorTerminación(Invoke-RestMethod): "{"message":"Espacio no encontrado","error":"Not Found","statusCode":404}"
+RESPUESTA (esperada como error):
+Error en el servidor remoto: (404) No se encontró.
+{"message":"Espacio no encontrado","error":"Not Found","statusCode":404}
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "3.7 Editar espacio como ADMIN (esperado: 200)" {
+    $update = @{ capacity = 8 } | ConvertTo-Json
+    Invoke-RestMethod -Uri "$baseUrl/spaces/1" -Method Patch -Body $update -ContentType "application/json" -Headers @{ Authorization = "Bearer $adminToken" }
+}
+
+--- 3.7 Editar espacio como ADMIN (esperado: 200) ---
+RESULTADO:
+
+
+id          : 1
+name        : Sala Ada Lovelace
+description : 
+location    : Piso 2
+capacity    : 8
+type        : SALA
+imageUrl    : 
+status      : True
+createdAt   : 2026-07-05T19:04:45.280Z
+updatedAt   : 2026-07-09T23:39:03.638Z
+
+
+id          : 1
+name        : Sala Ada Lovelace
+description :
+location    : Piso 2
+capacity    : 8
+type        : SALA
+imageUrl    :
+status      : True
+createdAt   : 2026-07-05T19:04:45.280Z
+updatedAt   : 2026-07-09T23:39:03.638Z
+
+
+
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "3.8 Editar espacio como USER (esperado: 403)" {
+    $update = @{ capacity = 99 } | ConvertTo-Json
+    Invoke-RestMethod -Uri "$baseUrl/spaces/1" -Method Patch -Body $update -ContentType "application/json" -Headers @{ Authorization = "Bearer $userToken" }
+}
+
+--- 3.8 Editar espacio como USER (esperado: 403) ---
+PS C:\Users\Carlos Rodriguez\Desktop> ErrorTerminación(Invoke-RestMethod): "{"message":"No tienes permisos para esta acción","error":"Forbidden","statusCode":403}"
+>> ErrorTerminación(Invoke-RestMethod): "{"message":"No tienes permisos para esta acción","error":"Forbidden","statusCode":403}"
+RESPUESTA (esperada como error):
+Error en el servidor remoto: (403) Prohibido.
+{"message":"No tienes permisos para esta acción","error":"Forbidden","statusCode":403}
+PS C:\Users\Carlos Rodriguez\Desktop> # ============================================================
+PS C:\Users\Carlos Rodriguez\Desktop> Write-Section "4. MODULO RESERVATIONS - Regla de negocio central"
+
+============================================================
+4. MODULO RESERVATIONS - Regla de negocio central
+============================================================
+PS C:\Users\Carlos Rodriguez\Desktop> # ============================================================
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "4.1 Crear reserva 10:00-11:00 (esperado: 201, status PENDING)" {
+    $res1 = @{ spaceId = 1; startTime = "2026-08-10T10:00:00.000Z"; endTime = "2026-08-10T11:00:00.000Z" } | ConvertTo-Json
+    Invoke-RestMethod -Uri "$baseUrl/reservations" -Method Post -Body $res1 -ContentType "application/json" -Headers @{ Authorization = "Bearer $userToken" }
+}
+
+--- 4.1 Crear reserva 10:00-11:00 (esperado: 201, status PENDING) ---
+PS C:\Users\Carlos Rodriguez\Desktop> ErrorTerminación(Invoke-RestMethod): "{"message":"El espacio ya está reservado en ese horario","error":"Bad Request","statusCode":400}"
+>> ErrorTerminación(Invoke-RestMethod): "{"message":"El espacio ya está reservado en ese horario","error":"Bad Request","statusCode":400}"
+RESPUESTA (esperada como error):
+Error en el servidor remoto: (400) Solicitud incorrecta.
+{"message":"El espacio ya está reservado en ese horario","error":"Bad Request","statusCode":400}
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "4.2 Reserva que SE SOLAPA 10:30-11:30 (esperado: 400)" {
+    $res2 = @{ spaceId = 1; startTime = "2026-08-10T10:30:00.000Z"; endTime = "2026-08-10T11:30:00.000Z" } | ConvertTo-Json
+    Invoke-RestMethod -Uri "$baseUrl/reservations" -Method Post -Body $res2 -ContentType "application/json" -Headers @{ Authorization = "Bearer $userToken" }
+}
+
+--- 4.2 Reserva que SE SOLAPA 10:30-11:30 (esperado: 400) ---
+PS C:\Users\Carlos Rodriguez\Desktop> ErrorTerminación(Invoke-RestMethod): "{"message":"El espacio ya está reservado en ese horario","error":"Bad Request","statusCode":400}"
+>> ErrorTerminación(Invoke-RestMethod): "{"message":"El espacio ya está reservado en ese horario","error":"Bad Request","statusCode":400}"
+RESPUESTA (esperada como error):
+Error en el servidor remoto: (400) Solicitud incorrecta.
+{"message":"El espacio ya está reservado en ese horario","error":"Bad Request","statusCode":400}
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "4.3 Reserva CONTIGUA 11:00-12:00, no se solapa (esperado: 201)" {
+    $res3 = @{ spaceId = 1; startTime = "2026-08-10T11:00:00.000Z"; endTime = "2026-08-10T12:00:00.000Z" } | ConvertTo-Json
+    Invoke-RestMethod -Uri "$baseUrl/reservations" -Method Post -Body $res3 -ContentType "application/json" -Headers @{ Authorization = "Bearer $userToken" }
+}
+
+--- 4.3 Reserva CONTIGUA 11:00-12:00, no se solapa (esperado: 201) ---
+PS C:\Users\Carlos Rodriguez\Desktop> ErrorTerminación(Invoke-RestMethod): "{"message":"El espacio ya está reservado en ese horario","error":"Bad Request","statusCode":400}"
+>> ErrorTerminación(Invoke-RestMethod): "{"message":"El espacio ya está reservado en ese horario","error":"Bad Request","statusCode":400}"
+RESPUESTA (esperada como error):
+Error en el servidor remoto: (400) Solicitud incorrecta.
+{"message":"El espacio ya está reservado en ese horario","error":"Bad Request","statusCode":400}
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "4.4 Reserva con endTime anterior a startTime (esperado: 400)" {
+    $resBad = @{ spaceId = 1; startTime = "2026-08-10T15:00:00.000Z"; endTime = "2026-08-10T14:00:00.000Z" } | ConvertTo-Json
+    Invoke-RestMethod -Uri "$baseUrl/reservations" -Method Post -Body $resBad -ContentType "application/json" -Headers @{ Authorization = "Bearer $userToken" }
+}
+
+--- 4.4 Reserva con endTime anterior a startTime (esperado: 400) ---
+PS C:\Users\Carlos Rodriguez\Desktop> ErrorTerminación(Invoke-RestMethod): "{"message":"endTime debe ser posterior a startTime","error":"Bad Request","statusCode":400}"
+>> ErrorTerminación(Invoke-RestMethod): "{"message":"endTime debe ser posterior a startTime","error":"Bad Request","statusCode":400}"
+RESPUESTA (esperada como error):
+Error en el servidor remoto: (400) Solicitud incorrecta.
+{"message":"endTime debe ser posterior a startTime","error":"Bad Request","statusCode":400}
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "4.5 Reserva en un espacio inexistente (esperado: 404)" {
+    $resBad2 = @{ spaceId = 9999; startTime = "2026-08-11T10:00:00.000Z"; endTime = "2026-08-11T11:00:00.000Z" } | ConvertTo-Json
+    Invoke-RestMethod -Uri "$baseUrl/reservations" -Method Post -Body $resBad2 -ContentType "application/json" -Headers @{ Authorization = "Bearer $userToken" }
+}
+
+--- 4.5 Reserva en un espacio inexistente (esperado: 404) ---
+PS C:\Users\Carlos Rodriguez\Desktop> ErrorTerminación(Invoke-RestMethod): "{"message":"Espacio no encontrado","error":"Not Found","statusCode":404}"
+>> ErrorTerminación(Invoke-RestMethod): "{"message":"Espacio no encontrado","error":"Not Found","statusCode":404}"
+RESPUESTA (esperada como error):
+Error en el servidor remoto: (404) No se encontró.
+{"message":"Espacio no encontrado","error":"Not Found","statusCode":404}
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "4.6 Ver mis reservas como USER (esperado: 200, lista con 2 reservas)" {
+    Invoke-RestMethod -Uri "$baseUrl/reservations/me" -Method Get -Headers @{ Authorization = "Bearer $userToken" }
+}
+
+--- 4.6 Ver mis reservas como USER (esperado: 200, lista con 2 reservas) ---
+RESULTADO:
+
+
+id        : 1
+userId    : 2
+spaceId   : 1
+startTime : 2026-08-10T10:00:00.000Z
+endTime   : 2026-08-10T11:00:00.000Z
+status    : CONFIRMED
+reason    : 
+createdAt : 2026-07-05T19:19:44.171Z
+updatedAt : 2026-07-05T19:22:29.771Z
+space     : @{id=1; name=Sala Ada Lovelace; description=; location=Piso 2; capacity=8; type=SALA; imageUrl=; 
+            status=True; createdAt=2026-07-05T19:04:45.280Z; updatedAt=2026-07-09T23:39:03.638Z}
+
+id        : 2
+userId    : 2
+spaceId   : 1
+startTime : 2026-08-10T11:00:00.000Z
+endTime   : 2026-08-10T12:00:00.000Z
+status    : PENDING
+reason    : 
+createdAt : 2026-07-05T19:22:00.835Z
+updatedAt : 2026-07-05T19:22:00.835Z
+space     : @{id=1; name=Sala Ada Lovelace; description=; location=Piso 2; capacity=8; type=SALA; imageUrl=; 
+            status=True; createdAt=2026-07-05T19:04:45.280Z; updatedAt=2026-07-09T23:39:03.638Z}
+
+
+id        : 1
+userId    : 2
+spaceId   : 1
+startTime : 2026-08-10T10:00:00.000Z
+endTime   : 2026-08-10T11:00:00.000Z
+status    : CONFIRMED
+reason    :
+createdAt : 2026-07-05T19:19:44.171Z
+updatedAt : 2026-07-05T19:22:29.771Z
+space     : @{id=1; name=Sala Ada Lovelace; description=; location=Piso 2; capacity=8; type=SALA; imageUrl=;
+            status=True; createdAt=2026-07-05T19:04:45.280Z; updatedAt=2026-07-09T23:39:03.638Z}
+
+id        : 2
+userId    : 2
+spaceId   : 1
+startTime : 2026-08-10T11:00:00.000Z
+endTime   : 2026-08-10T12:00:00.000Z
+status    : PENDING
+reason    :
+createdAt : 2026-07-05T19:22:00.835Z
+updatedAt : 2026-07-05T19:22:00.835Z
+space     : @{id=1; name=Sala Ada Lovelace; description=; location=Piso 2; capacity=8; type=SALA; imageUrl=;
+            status=True; createdAt=2026-07-05T19:04:45.280Z; updatedAt=2026-07-09T23:39:03.638Z}
+
+
+
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "4.7 Listar TODAS las reservas como USER normal (esperado: 403)" {
+    Invoke-RestMethod -Uri "$baseUrl/reservations" -Method Get -Headers @{ Authorization = "Bearer $userToken" }
+}
+
+--- 4.7 Listar TODAS las reservas como USER normal (esperado: 403) ---
+PS C:\Users\Carlos Rodriguez\Desktop> ErrorTerminación(Invoke-RestMethod): "{"message":"No tienes permisos para esta acción","error":"Forbidden","statusCode":403}"
+>> ErrorTerminación(Invoke-RestMethod): "{"message":"No tienes permisos para esta acción","error":"Forbidden","statusCode":403}"
+RESPUESTA (esperada como error):
+Error en el servidor remoto: (403) Prohibido.
+{"message":"No tienes permisos para esta acción","error":"Forbidden","statusCode":403}
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "4.8 Listar TODAS las reservas como ADMIN (esperado: 200)" {
+    Invoke-RestMethod -Uri "$baseUrl/reservations" -Method Get -Headers @{ Authorization = "Bearer $adminToken" }
+}
+
+--- 4.8 Listar TODAS las reservas como ADMIN (esperado: 200) ---
+RESULTADO:
+
+
+id        : 1
+userId    : 2
+spaceId   : 1
+startTime : 2026-08-10T10:00:00.000Z
+endTime   : 2026-08-10T11:00:00.000Z
+status    : CONFIRMED
+reason    : 
+createdAt : 2026-07-05T19:19:44.171Z
+updatedAt : 2026-07-05T19:22:29.771Z
+space     : @{id=1; name=Sala Ada Lovelace; description=; location=Piso 2; capacity=8; type=SALA; imageUrl=; 
+            status=True; createdAt=2026-07-05T19:04:45.280Z; updatedAt=2026-07-09T23:39:03.638Z}
+user      : @{id=2; name=Estudiante; email=user1@test.com; role=USER}
+
+id        : 2
+userId    : 2
+spaceId   : 1
+startTime : 2026-08-10T11:00:00.000Z
+endTime   : 2026-08-10T12:00:00.000Z
+status    : PENDING
+reason    : 
+createdAt : 2026-07-05T19:22:00.835Z
+updatedAt : 2026-07-05T19:22:00.835Z
+space     : @{id=1; name=Sala Ada Lovelace; description=; location=Piso 2; capacity=8; type=SALA; imageUrl=; 
+            status=True; createdAt=2026-07-05T19:04:45.280Z; updatedAt=2026-07-09T23:39:03.638Z}
+user      : @{id=2; name=Estudiante; email=user1@test.com; role=USER}
+
+
+id        : 1
+userId    : 2
+spaceId   : 1
+startTime : 2026-08-10T10:00:00.000Z
+endTime   : 2026-08-10T11:00:00.000Z
+status    : CONFIRMED
+reason    :
+createdAt : 2026-07-05T19:19:44.171Z
+updatedAt : 2026-07-05T19:22:29.771Z
+space     : @{id=1; name=Sala Ada Lovelace; description=; location=Piso 2; capacity=8; type=SALA; imageUrl=;
+            status=True; createdAt=2026-07-05T19:04:45.280Z; updatedAt=2026-07-09T23:39:03.638Z}
+user      : @{id=2; name=Estudiante; email=user1@test.com; role=USER}
+
+id        : 2
+userId    : 2
+spaceId   : 1
+startTime : 2026-08-10T11:00:00.000Z
+endTime   : 2026-08-10T12:00:00.000Z
+status    : PENDING
+reason    :
+createdAt : 2026-07-05T19:22:00.835Z
+updatedAt : 2026-07-05T19:22:00.835Z
+space     : @{id=1; name=Sala Ada Lovelace; description=; location=Piso 2; capacity=8; type=SALA; imageUrl=;
+            status=True; createdAt=2026-07-05T19:04:45.280Z; updatedAt=2026-07-09T23:39:03.638Z}
+user      : @{id=2; name=Estudiante; email=user1@test.com; role=USER}
+
+
+
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "4.9 Dueño confirma su propia reserva (esperado: 200, status CONFIRMED)" {
+    $confirmar = @{ status = "CONFIRMED" } | ConvertTo-Json
+    Invoke-RestMethod -Uri "$baseUrl/reservations/1/status" -Method Patch -Body $confirmar -ContentType "application/json" -Headers @{ Authorization = "Bearer $userToken" }
+}
+
+--- 4.9 Dueño confirma su propia reserva (esperado: 200, status CONFIRMED) ---
+RESULTADO:
+
+
+id        : 1
+userId    : 2
+spaceId   : 1
+startTime : 2026-08-10T10:00:00.000Z
+endTime   : 2026-08-10T11:00:00.000Z
+status    : CONFIRMED
+reason    : 
+createdAt : 2026-07-05T19:19:44.171Z
+updatedAt : 2026-07-09T23:39:05.661Z
+
+
+id        : 1
+userId    : 2
+spaceId   : 1
+startTime : 2026-08-10T10:00:00.000Z
+endTime   : 2026-08-10T11:00:00.000Z
+status    : CONFIRMED
+reason    :
+createdAt : 2026-07-05T19:19:44.171Z
+updatedAt : 2026-07-09T23:39:05.661Z
+
+
+
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "4.10 Otro usuario intenta modificar una reserva ajena (esperado: 403)" {
+    $cancelar = @{ status = "CANCELLED" } | ConvertTo-Json
+    Invoke-RestMethod -Uri "$baseUrl/reservations/1/status" -Method Patch -Body $cancelar -ContentType "application/json" -Headers @{ Authorization = "Bearer $user2Token" }
+}
+
+--- 4.10 Otro usuario intenta modificar una reserva ajena (esperado: 403) ---
+PS C:\Users\Carlos Rodriguez\Desktop> ErrorTerminación(Invoke-RestMethod): "{"message":"No puedes modificar esta reserva","error":"Forbidden","statusCode":403}"
+>> ErrorTerminación(Invoke-RestMethod): "{"message":"No puedes modificar esta reserva","error":"Forbidden","statusCode":403}"
+RESPUESTA (esperada como error):
+Error en el servidor remoto: (403) Prohibido.
+{"message":"No puedes modificar esta reserva","error":"Forbidden","statusCode":403}
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "4.11 ADMIN puede modificar una reserva ajena (esperado: 200)" {
+    $cancelar = @{ status = "CANCELLED" } | ConvertTo-Json
+    Invoke-RestMethod -Uri "$baseUrl/reservations/2/status" -Method Patch -Body $cancelar -ContentType "application/json" -Headers @{ Authorization = "Bearer $adminToken" }
+}
+
+--- 4.11 ADMIN puede modificar una reserva ajena (esperado: 200) ---
+RESULTADO:
+
+
+id        : 2
+userId    : 2
+spaceId   : 1
+startTime : 2026-08-10T11:00:00.000Z
+endTime   : 2026-08-10T12:00:00.000Z
+status    : CANCELLED
+reason    : 
+createdAt : 2026-07-05T19:22:00.835Z
+updatedAt : 2026-07-09T23:39:06.118Z
+
+
+id        : 2
+userId    : 2
+spaceId   : 1
+startTime : 2026-08-10T11:00:00.000Z
+endTime   : 2026-08-10T12:00:00.000Z
+status    : CANCELLED
+reason    :
+createdAt : 2026-07-05T19:22:00.835Z
+updatedAt : 2026-07-09T23:39:06.118Z
+
+
+
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "4.12 Reservar el mismo horario que una reserva CANCELLED (esperado: 201, no cuenta como activa)" {
+    $res4 = @{ spaceId = 1; startTime = "2026-08-10T11:00:00.000Z"; endTime = "2026-08-10T12:00:00.000Z" } | ConvertTo-Json
+    Invoke-RestMethod -Uri "$baseUrl/reservations" -Method Post -Body $res4 -ContentType "application/json" -Headers @{ Authorization = "Bearer $userToken" }
+}
+
+--- 4.12 Reservar el mismo horario que una reserva CANCELLED (esperado: 201, no cuenta como activa) ---
+RESULTADO:
+
+
+id        : 3
+userId    : 2
+spaceId   : 1
+startTime : 2026-08-10T11:00:00.000Z
+endTime   : 2026-08-10T12:00:00.000Z
+status    : PENDING
+reason    : 
+createdAt : 2026-07-09T23:39:06.385Z
+updatedAt : 2026-07-09T23:39:06.385Z
+
+
+id        : 3
+userId    : 2
+spaceId   : 1
+startTime : 2026-08-10T11:00:00.000Z
+endTime   : 2026-08-10T12:00:00.000Z
+status    : PENDING
+reason    :
+createdAt : 2026-07-09T23:39:06.385Z
+updatedAt : 2026-07-09T23:39:06.385Z
+
+
+
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "4.13 Otro usuario intenta eliminar una reserva ajena (esperado: 403)" {
+    Invoke-RestMethod -Uri "$baseUrl/reservations/1" -Method Delete -Headers @{ Authorization = "Bearer $user2Token" }
+}
+
+--- 4.13 Otro usuario intenta eliminar una reserva ajena (esperado: 403) ---
+PS C:\Users\Carlos Rodriguez\Desktop> ErrorTerminación(Invoke-RestMethod): "{"message":"No puedes eliminar esta reserva","error":"Forbidden","statusCode":403}"
+>> ErrorTerminación(Invoke-RestMethod): "{"message":"No puedes eliminar esta reserva","error":"Forbidden","statusCode":403}"
+RESPUESTA (esperada como error):
+Error en el servidor remoto: (403) Prohibido.
+{"message":"No puedes eliminar esta reserva","error":"Forbidden","statusCode":403}
+PS C:\Users\Carlos Rodriguez\Desktop> Test-Endpoint "4.14 Dueño elimina su propia reserva (esperado: 200)" {
+    Invoke-RestMethod -Uri "$baseUrl/reservations/1" -Method Delete -Headers @{ Authorization = "Bearer $userToken" }
+}
+
+--- 4.14 Dueño elimina su propia reserva (esperado: 200) ---
+RESULTADO:
+
+
+id        : 1
+userId    : 2
+spaceId   : 1
+startTime : 2026-08-10T10:00:00.000Z
+endTime   : 2026-08-10T11:00:00.000Z
+status    : CONFIRMED
+reason    : 
+createdAt : 2026-07-05T19:19:44.171Z
+updatedAt : 2026-07-09T23:39:05.661Z
+
+
+id        : 1
+userId    : 2
+spaceId   : 1
+startTime : 2026-08-10T10:00:00.000Z
+endTime   : 2026-08-10T11:00:00.000Z
+status    : CONFIRMED
+reason    :
+createdAt : 2026-07-05T19:19:44.171Z
+updatedAt : 2026-07-09T23:39:05.661Z
+
+
+
+PS C:\Users\Carlos Rodriguez\Desktop> Stop-Transcript
+La transcripción se ha detenido. El archivo de salida es C:\WINDOWS\System32\informe-pruebas-api.txt
